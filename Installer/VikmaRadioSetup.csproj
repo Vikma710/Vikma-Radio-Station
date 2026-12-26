@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Release</Configuration>
+    <Platform Condition="'$(Platform)' == ''">AnyCPU</Platform>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>VikmaRadioSetup</RootNamespace>
+    <AssemblyName>VikmaRadioSetup</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>..\VikmaRadio-Upload\</OutputPath>
+    <StartupObject>VikmaRadioSetup.Setup</StartupObject>
+    <ApplicationIcon>..\VikmaRadio.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AssemblyInfo.cs" />
+    <Compile Include="Setup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\bin\Release\SriLankaRadio.exe">
+      <LogicalName>VikmaRadioSetup.RadioApp</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\VikmaRadio.ico">
+      <LogicalName>VikmaRadioSetup.AppIcon</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\Dependencies\WebView2\Microsoft.Web.WebView2.Core.dll">
+      <LogicalName>VikmaRadioSetup.WebView2Core</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\Dependencies\WebView2\Microsoft.Web.WebView2.WinForms.dll">
+      <LogicalName>VikmaRadioSetup.WebView2WinForms</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\Dependencies\WebView2\WebView2Loader.dll">
+      <LogicalName>VikmaRadioSetup.WebView2Loader</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\Dependencies\WebView2\LICENSE.txt">
+      <LogicalName>VikmaRadioSetup.WebView2License</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="..\Dependencies\WebView2\NOTICE.txt">
+      <LogicalName>VikmaRadioSetup.WebView2Notice</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="uninstall.ps1">
+      <LogicalName>VikmaRadioSetup.Uninstaller</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
