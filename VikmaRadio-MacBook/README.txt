@@ -3,7 +3,7 @@ Vikma's Radio for MacBook
 This folder is reserved for a native macOS version. It does not contain a
 Mac application yet.
 
-The current Vikma's Radio 10.5 executable and setup are Windows-only. They
+The current Vikma's Radio 1.0.0 executable and setup are Windows-only. They
 use Windows Forms and Windows Media Player components, so they cannot be
 installed or run directly on macOS.
 

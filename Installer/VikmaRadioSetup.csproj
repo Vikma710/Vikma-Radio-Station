@@ -10,6 +10,8 @@
     <OutputPath>..\VikmaRadio-Upload\</OutputPath>
     <StartupObject>VikmaRadioSetup.Setup</StartupObject>
     <ApplicationIcon>..\VikmaRadio.ico</ApplicationIcon>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />

@@ -12,7 +12,7 @@ namespace VikmaRadioSetup
     {
         private const string AppName = "Vikma's Radio";
         private const string AppExecutable = "SriLankaRadio.exe";
-        private const string AppVersion = "10.5";
+        private const string AppVersion = "1.0.0";
 
         [STAThread]
         private static void Main(string[] args)
@@ -54,6 +54,10 @@ namespace VikmaRadioSetup
                 throw new ArgumentException("Choose an installation folder.", "installDirectory");
 
             installDirectory = Path.GetFullPath(installDirectory);
+            if (Directory.Exists(installDirectory) &&
+                Directory.GetFileSystemEntries(installDirectory).Length != 0)
+                throw new IOException("Choose an empty installation folder.");
+
             Directory.CreateDirectory(installDirectory);
             ExtractResource("VikmaRadioSetup.RadioApp", Path.Combine(installDirectory, AppExecutable));
             ExtractResource("VikmaRadioSetup.AppIcon", Path.Combine(installDirectory, "VikmaRadio.ico"));
@@ -150,7 +154,7 @@ namespace VikmaRadioSetup
 
         public SetupForm()
         {
-            Text = "Vikma's Radio Setup 10.5";
+            Text = "Vikma's Radio Setup 1.0.0";
             ClientSize = new Size(520, 300);
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;

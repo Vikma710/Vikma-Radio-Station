@@ -19,6 +19,28 @@ Remove-Item -LiteralPath $shortcutFolder -Recurse -Force -ErrorAction SilentlyCo
 Remove-Item -LiteralPath (Join-Path $desktop "Vikma's Radio.lnk") -Force -ErrorAction SilentlyContinue
 Remove-Item -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\VikmaRadio' -Recurse -Force -ErrorAction SilentlyContinue
 
+$managedFiles = @(
+    'SriLankaRadio.exe',
+    'VikmaRadio.ico',
+    'Microsoft.Web.WebView2.Core.dll',
+    'Microsoft.Web.WebView2.WinForms.dll',
+    'WebView2Loader.dll',
+    'WebView2-LICENSE.txt',
+    'WebView2-NOTICE.txt',
+    'uninstall.ps1'
+)
+foreach ($file in $managedFiles) {
+    $path = Join-Path $installDirectory $file
+    if (Test-Path -LiteralPath $path -PathType Leaf) {
+        Remove-Item -LiteralPath $path -Force
+    }
+}
+if (Test-Path -LiteralPath $installDirectory -PathType Container) {
+    if ((Get-ChildItem -LiteralPath $installDirectory -Force | Measure-Object).Count -eq 0) {
+        Remove-Item -LiteralPath $installDirectory -Force
+    }
+}
+
 $removeAccount = [System.Windows.Forms.MessageBox]::Show(
     "Also delete this PC's local account and saved Vikma's Radio account data?",
     "Remove account data?",
@@ -30,7 +52,6 @@ if ($removeAccount -eq [System.Windows.Forms.DialogResult]::Yes) {
     Remove-Item -LiteralPath $accountDirectory -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-Remove-Item -LiteralPath $installDirectory -Recurse -Force
 [System.Windows.Forms.MessageBox]::Show(
     "Vikma's Radio was uninstalled.",
     "Uninstall complete",

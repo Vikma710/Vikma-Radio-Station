@@ -284,7 +284,7 @@ namespace SriLankaRadio
                     try
                     {
                         var request = (HttpWebRequest)WebRequest.Create(url);
-                        request.UserAgent = "VikmaRadio/10.5";
+                        request.UserAgent = "VikmaRadio/1.0.0";
                         request.Accept = "application/json";
                         request.Timeout = 15000;
 
